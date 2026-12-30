@@ -1,0 +1,41 @@
+{
+  "name": "barerango",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "engine": "bash scripts/build-engine.sh",
+    "test": "bash scripts/test-engine.sh && node --test server/*.test.ts",
+    "check": "tsc --noEmit",
+    "dev": "concurrently -k -n srv,web \"node --watch server/index.ts\" \"vite\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.ts",
+    "e2e": "vite build && node e2e/partida.ts",
+    "e2e:fim": "vite build && node e2e/fim.ts",
+    "e2e:copo": "vite build && node e2e/copo.ts",
+    "e2e:disputa": "vite build && node e2e/disputa.ts",
+    "e2e:pages": "vite build --mode pages && node e2e/pages.ts",
+    "build:solo": "vite build --mode single",
+    "build:pages": "tsc --noEmit && vite build --mode pages",
+    "publicar": "bash scripts/publish.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "peerjs": "^1.5.5",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@types/ws": "^8.18.2",
+    "concurrently": "^10.1.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
